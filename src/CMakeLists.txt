@@ -1,4 +1,4 @@
-add_library(vefr SHARED nauty.cpp)
+add_library(vefr SHARED nauty.cpp kckp/graphs.cpp kckp/kckp.cpp kckp/delta_kckp.cpp)
 add_library(vefr::vefr ALIAS vefr)
 
 target_compile_features(vefr PUBLIC cxx_std_20)

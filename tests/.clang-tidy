@@ -1,0 +1,4 @@
+# Tests: literal values are the test data.
+InheritParentConfig: true
+Checks: >
+  -cppcoreguidelines-avoid-magic-numbers

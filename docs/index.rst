@@ -37,6 +37,7 @@ The rules the planning-and-learning libraries share are documented in
    refinement
    nauty
    algorithms
+   kckp
 
 .. toctree::
    :maxdepth: 2

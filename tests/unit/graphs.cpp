@@ -51,16 +51,13 @@ Pairs relabel(const Pairs& edges, const std::vector<V>& to)
     return result;
 }
 
-// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers): the graphs are their numbers
 Pairs hexagon_edges() { return undirected({ { 0, 1 }, { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 5 }, { 5, 0 } }); }
 
 Pairs two_triangles_edges() { return undirected({ { 0, 1 }, { 1, 2 }, { 2, 0 }, { 3, 4 }, { 4, 5 }, { 5, 3 } }); }
 
 std::vector<V> shuffle() { return { 3, 5, 0, 4, 1, 2 }; }
 
-// NOLINTEND(cppcoreguidelines-avoid-magic-numbers)
-
-constexpr auto last_of_hexagon = V { 5 };  // NOLINT(cppcoreguidelines-avoid-magic-numbers)
+constexpr auto last_of_hexagon = V { 5 };
 
 }  // namespace
 

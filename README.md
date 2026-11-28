@@ -25,8 +25,9 @@ const auto form = vefr::canonical_form(g, colors);  // equal exactly for isomorp
 | `vefr/refinement.hpp` | `color_refinement`, `weisfeiler_leman<K>`: certificates that do not depend on the numbering |
 | `vefr/nauty.hpp` | `canonical_form` (directed graphs and loops too), `isomorphism` |
 | `vefr/algorithms.hpp` | searches with visitors, topological order, strong components, cycles, shortest paths: written on a graph's ranges, results as Stores keyed by vertex |
+| `vefr/kckp/kckp.hpp`, `vefr/kckp/delta_kckp.hpp` | `kckp::KCKP`, `kckp::DeltaKCKP`: the k-cliques of a k-partite graph pruned to arc consistency, and those new as it grows |
 
-pyvefr binds them for a growing `Graph` and a frozen `StaticGraph`.
+pyvefr binds all of them but kckp, for a growing `Graph` and a frozen `StaticGraph`.
 
 ## Build
 
