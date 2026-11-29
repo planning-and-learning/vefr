@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Dominik Drexler
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 // What vefr's algorithms take: a graph by urd's graph concepts (urd/graphs.hpp, after the Boost Graph Library's: a

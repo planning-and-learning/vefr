@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Dominik Drexler
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 // Canonical forms by nauty: a graph relabelled canonically, so that two graphs are isomorphic, colors kept, exactly

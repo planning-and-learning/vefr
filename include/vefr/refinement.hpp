@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Dominik Drexler
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 // Color refinement (1-WL) and the k-dimensional Weisfeiler-Leman algorithm: colors refined until they stop splitting.

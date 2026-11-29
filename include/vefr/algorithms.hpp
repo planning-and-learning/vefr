@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Dominik Drexler
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 // Graph algorithms written on a graph's ranges: its vertices() and each vertex's out-edges (out_edges(u) where it

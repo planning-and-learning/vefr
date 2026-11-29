@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Dominik Drexler
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 // A graph read backwards: the edges of a graph that keeps its in-edges (urd's `bidirectional` or `undirected`), each

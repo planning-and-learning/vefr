@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Dominik Drexler
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "vefr/kckp/delta_kckp.hpp"
 
 #include "vefr/kckp/kckp.hpp"
