@@ -18,6 +18,7 @@ from pyvefr._pyvefr import (
     Edge as Edge,
     Graph as Graph,
     StaticGraph as StaticGraph,
+    VertexData as VertexData,
     Visitor as Visitor,
 )
 

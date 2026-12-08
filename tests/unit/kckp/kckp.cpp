@@ -34,7 +34,7 @@ public:
                 m_domains[partition].push_back(get_object(vertex));
     }
 
-    [[nodiscard]] const vefr::kckp::Graph& get_graph() const noexcept { return m_graph; }
+    [[nodiscard]] const vefr::kckp::Graph& graph() const noexcept { return m_graph; }
 
     [[nodiscard]] bool is_satisfiable() const noexcept { return m_graph.is_satisfiable(); }
 
@@ -113,7 +113,7 @@ Extensions enumerate(const LabeledGraph& graph, std::initializer_list<std::uint3
         prefix.push_back(graph.find_vertex(partition++, value));
 
     auto result = Extensions {};
-    vefr::kckp::KCKP(graph.get_graph())
+    vefr::kckp::KCKP(graph.graph())
         .for_each_compatible_extension(std::span<const urd::data<vefr::kckp::Vertex>>(prefix),
                                        workspace,
                                        [&](std::span<const urd::data<vefr::kckp::Vertex>> extension)
@@ -129,7 +129,7 @@ Extensions enumerate(const LabeledGraph& graph, std::initializer_list<std::uint3
 Extensions enumerate_cliques(const LabeledGraph& graph, vefr::kckp::Workspace& workspace)
 {
     auto result = Extensions {};
-    vefr::kckp::KCKP(graph.get_graph())
+    vefr::kckp::KCKP(graph.graph())
         .for_each_clique(
             [&](const auto& clique)
             {
@@ -156,7 +156,7 @@ TEST(KCKP, ValidatesVertexPrefixes)
 {
     const auto graph =
         make_graph(Domains { { 0, 1 }, { 2, 3 } }, true, [](auto, std::uint32_t first, auto, std::uint32_t second) { return second == first + 2; });
-    const auto& raw_graph = graph.get_graph();
+    const auto& raw_graph = graph.graph();
     auto workspace = vefr::kckp::Workspace {};
     const auto count_extensions = [&](std::initializer_list<urd::data<vefr::kckp::Vertex>> prefix)
     {

@@ -32,7 +32,7 @@ pyvefr binds all of them but kckp, for a growing `Graph` and a frozen `StaticGra
 ## Build
 
 ```console
-python -m pip install 'pyurd>=0.6.0,<0.7' pybrokkr
+python -m pip install 'pyurd>=0.7.0,<0.8' pybrokkr
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DVEFR_BUILD_TESTS=ON \
       -DCMAKE_PREFIX_PATH="$(python -c 'import pyurd, pyurd_native; print(f"{pyurd.native_prefix()};{pyurd_native.native_prefix()}")')"
 cmake --build build -j4

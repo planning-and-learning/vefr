@@ -388,13 +388,13 @@ public:
         detail::complete_clique(*m_graph, depth, workspace, select_partition, update_candidates, callback);
     }
 
-    [[nodiscard]] const Graph& get_graph() const noexcept { return *m_graph; }
+    [[nodiscard]] const Graph& graph() const noexcept { return *m_graph; }
 
-    [[nodiscard]] const DeltaGraph& get_delta_graph() const noexcept { return m_delta_graph; }
+    [[nodiscard]] const DeltaGraph& delta_graph() const noexcept { return m_delta_graph; }
 
-    [[nodiscard]] const FullGraph& get_full_graph() const noexcept { return m_full_graph; }
+    [[nodiscard]] const FullGraph& full_graph() const noexcept { return m_full_graph; }
 
-    [[nodiscard]] size_t get_iteration() const noexcept { return m_iteration; }
+    [[nodiscard]] size_t iteration() const noexcept { return m_iteration; }
 
 private:
     [[nodiscard]] std::uint32_t choose_best_partition(size_t depth, const Workspace& workspace) const;

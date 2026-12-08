@@ -211,7 +211,7 @@ public:
         complete_from_prefix(first_partition, workspace, emit);
     }
 
-    [[nodiscard]] const Graph& get_graph() const noexcept { return *m_graph; }
+    [[nodiscard]] const Graph& graph() const noexcept { return *m_graph; }
 
 private:
     bool seed_from_prefix(std::span<const urd::data<Vertex>> prefix, Workspace& workspace) const;

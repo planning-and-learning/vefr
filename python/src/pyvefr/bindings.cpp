@@ -6,10 +6,12 @@
 #include "vefr/python/bindings.hpp"
 
 #include <cstdint>
+#include <urd/python/bindings.hpp>
 #include <urd/repr/graphs/adjacency_lists.hpp>
 #include <urd/repr/graphs/csr_graph.hpp>
 #include <utility>
 #include <vector>
+#include <vefr/kckp/kckp.hpp>
 
 namespace nb = nanobind;
 using namespace nb::literals;
@@ -105,6 +107,7 @@ void bind(nb::module_& m)
     vefr::python::bind_certificate<2>(m);
     vefr::python::bind_certificate<3>(m);
     bind_canonical_form_type(m);
+    urd::python::bind_data<vefr::kckp::Vertex>(m);
 
     // pyvefr's own basic graphs: unlabelled (no vertex or edge data, so one color and no DOT labels), for using vefr from
     // Python without a library's graphs. A library binds its own graphs the same way.
