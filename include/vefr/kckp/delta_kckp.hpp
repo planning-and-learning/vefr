@@ -40,7 +40,7 @@ struct Edge
 
     static constexpr std::string_view name = "Edge";
 
-    static constexpr auto fields() noexcept { return urd::Fields<urd::field<"src", &Edge::src>, urd::field<"dst", &Edge::dst>> {}; }
+    using fields = urd::Fields<urd::field<"src", &Edge::src>, urd::field<"dst", &Edge::dst>>;
 };
 
 /// Anchor of a clique whose first new element is a new atom of a literal the graph does not encode:

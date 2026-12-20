@@ -46,9 +46,7 @@ struct urd::data<vefr::kckp::Vertex>
         return true;
     }
 
-    static constexpr auto fields() noexcept { return urd::Fields<urd::field<"number", &data::number>> {}; }
-
-    static constexpr auto cista_members() noexcept { return urd::cista_members_of<data>(); }
+    using fields = urd::Fields<urd::field<"number", &data::number>>;
 };
 
 namespace vefr::kckp

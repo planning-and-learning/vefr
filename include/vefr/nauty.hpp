@@ -30,8 +30,7 @@ struct CanonicalForm : urd::compared_by_identity<CanonicalForm>
     Colors colors;
     Numbers labeling;
 
-    static constexpr auto identifying_members() noexcept
-    { return urd::Members<&CanonicalForm::digraph, &CanonicalForm::offsets, &CanonicalForm::targets, &CanonicalForm::colors> {}; }
+    using identifying_members = urd::Members<&CanonicalForm::digraph, &CanonicalForm::offsets, &CanonicalForm::targets, &CanonicalForm::colors>;
 };
 
 namespace detail

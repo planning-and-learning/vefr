@@ -30,7 +30,7 @@ struct Signature : urd::compared_by_identity<Signature<T>>
     Color color {};
     urd::Store<urd::sequence<T>> neighbours;
 
-    static constexpr auto identifying_members() noexcept { return urd::Members<&Signature::color, &Signature::neighbours> {}; }
+    using identifying_members = urd::Members<&Signature::color, &Signature::neighbours>;
 };
 
 /// Per round, each signature seen and how many items had it, in sorted order.
@@ -40,7 +40,7 @@ struct Certificate : urd::compared_by_identity<Certificate<T>>
     using Round = urd::Store<urd::sequence<std::pair<Signature<T>, std::size_t>>>;
     urd::Store<urd::sequence<Round>> rounds;
 
-    static constexpr auto identifying_members() noexcept { return urd::Members<&Certificate::rounds> {}; }
+    using identifying_members = urd::Members<&Certificate::rounds>;
 };
 
 /// The certificate and the stable color of each item: a vertex by position (vefr::Positions), or a k-tuple of positions
