@@ -43,9 +43,14 @@ struct Edge
     using fields = urd::Fields<urd::field<"src", &Edge::src>, urd::field<"dst", &Edge::dst>>;
 };
 
-/// Anchor of a clique whose first new element is a new atom of a literal the graph does not encode:
-/// the clique fixes the atom's vertices and contains no delta vertex or edge, which belong to edge anchors.
-struct Hyperedge
+/// Anchor of a clique of old vertices and edges only (for_each_old_clique): its delta vertices and edges belong to edge
+/// anchors, so a new atom of a literal the graph does not encode anchors the old cliques that hold its vertices.
+struct Old
+{
+};
+
+/// Anchor of a clique of the full graph, new vertices and edges or not (for_each_clique of given vertices).
+struct Full
 {
 };
 
@@ -358,14 +363,31 @@ public:
 
     /// Cliques that contain all anchor vertices (at most one per partition) and no delta vertex or edge.
     template<typename Callback>
-    void for_each_hyperedge_clique(std::span<const urd::data<Vertex>> anchor, Callback callback, Workspace& workspace) const
+    void for_each_old_clique(std::span<const urd::data<Vertex>> anchor, Callback callback, Workspace& workspace) const
     {
-        if (!seed_from_vertices(anchor, workspace))
+        if (!seed_from_vertices<Old>(anchor, workspace))
             return;
         if (workspace.partial_solution_size == m_graph->num_parts())
             callback(workspace.partial_solution);
         else
-            complete_from_seed<Hyperedge>(std::move(callback), 0, workspace);
+            complete_from_seed<Old>(std::move(callback), 0, workspace);
+    }
+
+    /// Calls `callback` with each clique of the full graph that holds `seed` (vertices of distinct parts).
+    template<typename Callback>
+    void for_each_clique(std::span<const urd::data<Vertex>> seed, Callback callback, Workspace& workspace) const
+    {
+        if (seed.empty())
+        {
+            for_each_clique(std::move(callback), workspace);
+            return;
+        }
+        if (!seed_from_vertices<Full>(seed, workspace))
+            return;
+        if (workspace.partial_solution_size == m_graph->num_parts())
+            callback(workspace.partial_solution);
+        else
+            complete_from_seed<Full>(std::move(callback), 0, workspace);
     }
 
     const urd::Store<urd::sequence<Edge>>& materialize_delta_edges();
@@ -376,6 +398,9 @@ public:
     bool prepare_anchor_source(urd::data<Vertex> source, std::uint32_t target_partition, Workspace& workspace) const;
     /// seed_from_anchor for an edge from the source last passed to prepare_anchor_source.
     bool seed_from_prepared_anchor(const Edge& edge, Workspace& workspace) const;
+    /// Seeds the workspace with `vertices` and the candidates compatible with all of them; an Old anchor excludes delta
+    /// vertices and edges, a Full anchor does not.
+    template<typename Anchor>
     bool seed_from_vertices(std::span<const urd::data<Vertex>> vertices, Workspace& workspace) const;
 
     template<typename Anchor, typename Callback>
@@ -425,7 +450,7 @@ private:
                         return false;
                 }
             }
-            else if constexpr (std::is_same_v<Anchor, Hyperedge>)
+            else if constexpr (std::is_same_v<Anchor, Old>)
             {
                 m_delta_graph.matrix.subtract_adjacency_from(source, partition, next, workspace.scratch[partition]);
                 if (next.empty())

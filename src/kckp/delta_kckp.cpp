@@ -11,6 +11,7 @@
 #include <limits>
 #include <span>
 #include <stdexcept>
+#include <type_traits>
 #include <urd/graphs.hpp>
 #include <urd/kinds.hpp>
 #include <urd/sets.hpp>
@@ -248,6 +249,7 @@ bool DeltaKCKP::seed_from_prepared_anchor(const Edge& edge, Workspace& workspace
     return true;
 }
 
+template<typename Anchor>
 bool DeltaKCKP::seed_from_vertices(std::span<const urd::data<Vertex>> vertices, Workspace& workspace) const
 {
     assert(!vertices.empty());
@@ -263,11 +265,12 @@ bool DeltaKCKP::seed_from_vertices(std::span<const urd::data<Vertex>> vertices, 
         const auto partition = m_graph->part_of(vertex);
         assert(!workspace.partition_bits.contains(partition));
 
-        if (!m_full_graph.affected_partitions[partition].contains(vertex) || m_delta_graph.delta_partitions[partition].contains(vertex))
+        constexpr auto excludes_delta = std::is_same_v<Anchor, Old>;
+        if (!m_full_graph.affected_partitions[partition].contains(vertex) || (excludes_delta && m_delta_graph.delta_partitions[partition].contains(vertex)))
             return false;
 
         for (size_t j = 0; j < i; ++j)
-            if (!m_full_graph.matrix.is_adjacent(vertices[j], vertex) || m_delta_graph.matrix.is_adjacent(vertices[j], vertex))
+            if (!m_full_graph.matrix.is_adjacent(vertices[j], vertex) || (excludes_delta && m_delta_graph.matrix.is_adjacent(vertices[j], vertex)))
                 return false;
 
         workspace.partial_solution[partition] = vertex;
@@ -284,13 +287,17 @@ bool DeltaKCKP::seed_from_vertices(std::span<const urd::data<Vertex>> vertices, 
         m_full_graph.matrix.copy_adjacency_to(vertices.front(), partition, compatible);
         for (const auto vertex : vertices.subspan(1))
             m_full_graph.matrix.intersect_adjacency(vertex, partition, compatible, compatible);
-        for (const auto vertex : vertices)
-            m_delta_graph.matrix.subtract_adjacency_from(vertex, partition, compatible, workspace.scratch[partition]);
+        if constexpr (std::is_same_v<Anchor, Old>)
+            for (const auto vertex : vertices)
+                m_delta_graph.matrix.subtract_adjacency_from(vertex, partition, compatible, workspace.scratch[partition]);
         if (compatible.empty())
             return false;
     }
     return true;
 }
+
+template bool DeltaKCKP::seed_from_vertices<Old>(std::span<const urd::data<Vertex>>, Workspace&) const;
+template bool DeltaKCKP::seed_from_vertices<Full>(std::span<const urd::data<Vertex>>, Workspace&) const;
 
 std::uint32_t DeltaKCKP::choose_best_partition(size_t depth, const Workspace& workspace) const
 {

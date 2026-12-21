@@ -87,7 +87,7 @@ public:
     [[nodiscard]] std::uint32_t label(urd::data<Vertex> v) const { return m_labels[v.number]; }
 
     /// The vertex with `label` in part p, if any.
-    [[nodiscard]] std::optional<urd::data<Vertex>> find_vertex(size_t p, std::uint32_t label) const;
+    [[nodiscard]] std::optional<urd::data<Vertex>> vertex(size_t p, std::uint32_t label) const;
 
     [[nodiscard]] bool adjacent(urd::data<Vertex> u, urd::data<Vertex> v) const { return m_rows.adjacent(u, v); }
 

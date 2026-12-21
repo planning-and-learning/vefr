@@ -17,7 +17,7 @@ namespace vefr::kckp
 
 Graph::Graph() : m_rows(urd::graph_data<std::pair<urd::data<Vertex>, urd::data<Vertex>>> { 0, {}, {} }), m_bounds(1, 0) {}
 
-std::optional<urd::data<Vertex>> Graph::find_vertex(size_t p, std::uint32_t label) const
+std::optional<urd::data<Vertex>> Graph::vertex(size_t p, std::uint32_t label) const
 {
     const auto first = m_labels.begin() + static_cast<std::ptrdiff_t>(m_bounds[p]);
     const auto last = m_labels.begin() + static_cast<std::ptrdiff_t>(m_bounds[p + 1]);
