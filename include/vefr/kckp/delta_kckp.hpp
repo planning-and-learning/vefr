@@ -16,6 +16,7 @@
 #include <urd/elements/concepts.hpp>
 #include <urd/graphs.hpp>
 #include <urd/kinds.hpp>
+#include <urd/repr/sequences/jagged.hpp>
 #include <urd/repr/sequences/sequence.hpp>
 #include <urd/repr/values/dense_set.hpp>
 #include <urd/store.hpp>
@@ -61,17 +62,19 @@ enum class AdjacencyKind : std::uint8_t
     RUNTIME,
 };
 
+/// The adjacency kind of each source part and target part.
+using AdjacencyKinds = urd::Sequence<urd::Sequence<AdjacencyKind>, urd::fixed_shape>;
+
 /// What adjacency each pair of parts has, and for the runtime pairs, the number of each vertex's row into each.
 class PartitionedAdjacencyLayout
 {
 public:
     PartitionedAdjacencyLayout() = default;
-    PartitionedAdjacencyLayout(const Graph& graph, std::span<const AdjacencyKind> adjacency_kinds);
+    PartitionedAdjacencyLayout(const Graph& graph, AdjacencyKinds adjacency_kinds);
 
     friend bool operator==(const PartitionedAdjacencyLayout&, const PartitionedAdjacencyLayout&) noexcept = default;
 
-    [[nodiscard]] AdjacencyKind kind(size_t source_partition, size_t target_partition) const noexcept
-    { return m_kinds[(source_partition * m_num_partitions) + target_partition]; }
+    [[nodiscard]] AdjacencyKind kind(size_t source_partition, size_t target_partition) const noexcept { return m_kinds[source_partition][target_partition]; }
 
     [[nodiscard]] bool is_implicit(size_t source_partition, size_t target_partition) const noexcept
     { return kind(source_partition, target_partition) == AdjacencyKind::IMPLICIT; }
@@ -86,14 +89,13 @@ public:
     [[nodiscard]] size_t row(urd::data<Vertex> vertex, size_t source_partition, size_t target_partition) const noexcept
     {
         assert(is_runtime(source_partition, target_partition));
-        return m_first_rows[vertex.number] + m_pair_rows[(source_partition * m_num_partitions) + target_partition];
+        return m_first_rows[vertex.number] + m_pair_rows[source_partition][target_partition];
     }
 
 private:
-    size_t m_num_partitions { 0 };
-    urd::Sequence<AdjacencyKind> m_kinds;
-    urd::Sequence<size_t> m_pair_rows;   ///< per pair, the position of its row among the source vertex's rows
-    urd::Sequence<size_t> m_first_rows;  ///< per vertex, the number of its first row
+    AdjacencyKinds m_kinds;
+    urd::Sequence<urd::Sequence<size_t>, urd::fixed_shape> m_pair_rows;  ///< per pair, the position of its row among the source vertex's rows
+    urd::Sequence<size_t> m_first_rows;                                  ///< per vertex, the number of its first row
 };
 
 /// The adjacency of a graph that changes from state to state, on the vertices `affected` holds: per pair of parts,

@@ -9,7 +9,9 @@
 #include <urd/graph_types.hpp>
 #include <urd/graphs.hpp>
 #include <urd/repr/queues/queue.hpp>
+#include <urd/repr/sequences/jagged.hpp>
 #include <urd/store.hpp>
+#include <urd/store/shape.hpp>
 #include <utility>
 
 namespace vefr::kckp
@@ -74,7 +76,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
         }
     };
 
-    auto support_counts = urd::Sequence<size_t>(num_vertices * num_parts);
+    auto support_counts = urd::Sequence<urd::Sequence<size_t>, urd::fixed_shape>(urd::row_lengths(num_vertices, num_parts));
     for (const auto source : matrix.vertices())
     {
         if (wiped_out)
@@ -83,7 +85,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
         {
             if (!constrained(matrix.part_of(source), target_part))
                 continue;
-            auto& count = support_counts[(source.number * num_parts) + target_part];
+            auto& count = support_counts[source.number][target_part];
             count = urd::degree_in(matrix, source, target_part);
             if (count == 0)
             {
@@ -111,7 +113,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
                     break;
                 if (!live.contains(source))
                     continue;
-                auto& count = support_counts[(source.number * num_parts) + target_part];
+                auto& count = support_counts[source.number][target_part];
                 assert(count != 0);
                 if (--count == 0)
                     remove_vertex(source);

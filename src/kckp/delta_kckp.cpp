@@ -5,10 +5,12 @@
 
 #include "vefr/kckp/kckp.hpp"
 
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <ranges>
 #include <span>
 #include <stdexcept>
 #include <type_traits>
@@ -16,33 +18,34 @@
 #include <urd/kinds.hpp>
 #include <urd/sets.hpp>
 #include <urd/store.hpp>
+#include <urd/store/shape.hpp>
+#include <utility>
 
 namespace vefr::kckp
 {
 
-PartitionedAdjacencyLayout::PartitionedAdjacencyLayout(const Graph& graph, std::span<const AdjacencyKind> adjacency_kinds) :
-    m_num_partitions(graph.num_parts()),
-    m_kinds(adjacency_kinds.begin(), adjacency_kinds.end()),
-    m_pair_rows(adjacency_kinds.size(), 0),
+PartitionedAdjacencyLayout::PartitionedAdjacencyLayout(const Graph& graph, AdjacencyKinds adjacency_kinds) :
+    m_kinds(std::move(adjacency_kinds)),
+    m_pair_rows(urd::row_lengths(graph.num_parts(), graph.num_parts())),
     m_first_rows(graph.num_vertices(), 0)
 {
-    if (adjacency_kinds.size() != m_num_partitions * m_num_partitions)
+    const auto num_parts = graph.num_parts();
+    if (m_kinds.size() != num_parts || !std::ranges::all_of(std::as_const(m_kinds), [&](const auto kinds) { return kinds.size() == num_parts; }))
         throw std::invalid_argument("PartitionedAdjacencyLayout: expected one adjacency kind per partition pair");
 
     auto next_row = size_t { 0 };
-    for (size_t source_partition = 0; source_partition < m_num_partitions; ++source_partition)
+    for (size_t source_partition = 0; source_partition < num_parts; ++source_partition)
     {
         auto rows_per_vertex = size_t { 0 };
-        for (size_t target_partition = 0; target_partition < m_num_partitions; ++target_partition)
+        for (size_t target_partition = 0; target_partition < num_parts; ++target_partition)
         {
-            const auto pair = (source_partition * m_num_partitions) + target_partition;
-            switch (m_kinds[pair])
+            switch (kind(source_partition, target_partition))
             {
                 case AdjacencyKind::IMPLICIT:
                 case AdjacencyKind::STATIC_ONLY:
                     break;
                 case AdjacencyKind::RUNTIME:
-                    m_pair_rows[pair] = rows_per_vertex++;
+                    m_pair_rows[source_partition][target_partition] = rows_per_vertex++;
                     break;
                 default:
                     throw std::invalid_argument("PartitionedAdjacencyLayout: invalid adjacency kind");
