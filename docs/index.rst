@@ -17,7 +17,7 @@ results are urd Stores keyed by vertex.
    #include <vefr/nauty.hpp>
    #include <vefr/refinement.hpp>
 
-   using Graph = urd::Store<urd::graph<std::uint32_t>, urd::frozen, urd::positional>;
+   using Graph = urd::Graph<std::uint32_t, urd::frozen, urd::positional>;
 
    const auto g = Graph(edges.begin(), edges.end());
    const auto label = [&](std::uint32_t v) { return labels[v]; };

@@ -18,11 +18,11 @@
 
 namespace
 {
-using Extension = urd::Store<urd::sequence<std::uint32_t>>;
-using Extensions = urd::Store<urd::sequence<Extension>>;
+using Extension = urd::Sequence<std::uint32_t>;
+using Extensions = urd::Sequence<Extension>;
 /// The labels of a part's vertices, and those of every part.
-using Domain = urd::Store<urd::sequence<std::uint32_t>>;
-using Domains = urd::Store<urd::sequence<Domain>>;
+using Domain = urd::Sequence<std::uint32_t>;
+using Domains = urd::Sequence<Domain>;
 
 class LabeledGraph
 {
@@ -60,8 +60,8 @@ private:
 template<typename BinaryCompatible>
 LabeledGraph make_graph(Domains domains, bool satisfiable, BinaryCompatible binary_compatible)
 {
-    auto partition_sizes = urd::Store<urd::sequence<size_t>> {};
-    auto vertex_labels = urd::Store<urd::sequence<std::uint32_t>> {};
+    auto partition_sizes = urd::Sequence<size_t> {};
+    auto vertex_labels = urd::Sequence<std::uint32_t> {};
     partition_sizes.reserve(domains.size());
     for (const auto& variable_domain : domains)
     {
@@ -73,7 +73,7 @@ LabeledGraph make_graph(Domains domains, bool satisfiable, BinaryCompatible bina
     const auto num_partitions = static_cast<std::uint32_t>(domains.size());
     auto adjacency = vefr::kckp::CompatibilityMatrix(
         urd::graph_data<std::pair<urd::data<vefr::kckp::Vertex>, urd::data<vefr::kckp::Vertex>>> { vertex_labels.size(), {}, partition_sizes });
-    auto first_vertex_of = urd::Store<urd::sequence<std::uint32_t>>(num_partitions + 1, 0);
+    auto first_vertex_of = urd::Sequence<std::uint32_t>(num_partitions + 1, 0);
     for (std::uint32_t partition = 0; partition < num_partitions; ++partition)
         first_vertex_of[partition + 1] = first_vertex_of[partition] + static_cast<std::uint32_t>(partition_sizes[partition]);
     auto universal_partition_pairs = vefr::kckp::PartPairs {};
@@ -107,7 +107,7 @@ LabeledGraph make_graph(Domains domains, bool satisfiable, BinaryCompatible bina
 
 Extensions enumerate(const LabeledGraph& graph, std::initializer_list<std::uint32_t> prefix_values, vefr::kckp::Workspace& workspace)
 {
-    auto prefix = urd::Store<urd::sequence<urd::data<vefr::kckp::Vertex>>> {};
+    auto prefix = urd::Sequence<urd::data<vefr::kckp::Vertex>> {};
     auto partition = std::uint32_t { 0 };
     for (const auto value : prefix_values)
         prefix.push_back(graph.find_vertex(partition++, value));

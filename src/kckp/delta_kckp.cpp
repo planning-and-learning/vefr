@@ -178,7 +178,7 @@ void DeltaKCKP::reset()
     m_iteration = 0;
 }
 
-const urd::Store<urd::sequence<Edge>>& DeltaKCKP::materialize_delta_edges()
+const urd::Sequence<Edge>& DeltaKCKP::materialize_delta_edges()
 {
     m_delta_edges.clear();
     m_delta_graph.matrix.for_each_edge([&](Edge edge) { m_delta_edges.push_back(edge); });

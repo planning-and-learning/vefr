@@ -28,7 +28,7 @@ template<typename T>
 struct Signature : urd::compared_by_identity<Signature<T>>
 {
     Color color {};
-    urd::Store<urd::sequence<T>> neighbours;
+    urd::Sequence<T> neighbours;
 
     using identifying_members = urd::Members<&Signature::color, &Signature::neighbours>;
 };
@@ -37,8 +37,8 @@ struct Signature : urd::compared_by_identity<Signature<T>>
 template<typename T>
 struct Certificate : urd::compared_by_identity<Certificate<T>>
 {
-    using Round = urd::Store<urd::sequence<std::pair<Signature<T>, std::size_t>>>;
-    urd::Store<urd::sequence<Round>> rounds;
+    using Round = urd::Sequence<std::pair<Signature<T>, std::size_t>>;
+    urd::Sequence<Round> rounds;
 
     using identifying_members = urd::Members<&Certificate::rounds>;
 };
@@ -61,9 +61,9 @@ Refinement<T> refine(Colors colors, const F& neighbours_of)
 {
     const auto n = colors.size();
     auto result = Refinement<T>();
-    auto signatures = urd::Store<urd::sequence<std::pair<Signature<T>, std::size_t>>>();
+    auto signatures = urd::Sequence<std::pair<Signature<T>, std::size_t>>();
     signatures.reserve(n);
-    auto interner = urd::Store<urd::set<Signature<T>>, urd::positional>(urd::layer { 0 });
+    auto interner = urd::Set<Signature<T>, urd::positional>(urd::layer { 0 });
     // Colors come in as ranks (detail::ranks): their number is one past the largest.
     auto num_colors = colors.empty() ? std::size_t { 0 } : std::size_t { *std::ranges::max_element(colors) } + 1;
     while (true)
@@ -100,7 +100,7 @@ Refinement<T> refine(Colors colors, const F& neighbours_of)
 
 /// Each value replaced by its rank among the distinct values: colors that do not depend on the order they were met.
 template<typename Key>
-Colors ranks(const urd::Store<urd::sequence<Key>>& values)
+Colors ranks(const urd::Sequence<Key>& values)
 {
     auto sorted = values;
     std::ranges::sort(sorted);
@@ -167,7 +167,7 @@ Refinement<std::array<Color, K>> weisfeiler_leman(const G& g, const F& coloring 
     };
 
     // The vertices' colors, then for each pair of places 2 * equal + adjacent.
-    auto initial = urd::Store<urd::sequence<urd::Store<urd::sequence<Color>>>>();
+    auto initial = urd::Sequence<urd::Sequence<Color>>();
     initial.reserve(num_tuples);
     for (std::size_t number = 0; number < num_tuples; ++number)
     {

@@ -17,8 +17,8 @@ them.
    using V = urd::data<vefr::kckp::Vertex>;
 
    // Two parts, of the vertices 0, 1 and 2, 3; compatible are 0 with 2 and 1 with 3.
-   const auto parts = urd::Store<urd::sequence<size_t>> { 2, 2 };
-   const auto labels = urd::Store<urd::sequence<std::uint32_t>> { 0, 1, 2, 3 };
+   const auto parts = urd::Sequence<size_t> { 2, 2 };
+   const auto labels = urd::Sequence<std::uint32_t> { 0, 1, 2, 3 };
    auto matrix = vefr::kckp::CompatibilityMatrix(urd::graph_data<std::pair<V, V>> { labels.size(), {}, parts });
    matrix.add_edge(V(0), V(2));
    matrix.add_edge(V(1), V(3));
@@ -37,7 +37,7 @@ them.
 
    A vertex is its number, ``urd::data<Vertex>``. The vertices of a part are numbered in a row, part after part.
 
-.. cpp:type:: CompatibilityMatrix = urd::Store<urd::graph<urd::data<Vertex>>, urd::monotone, urd::partitioned, urd::undirected, urd::constant_adjacency>
+.. cpp:type:: CompatibilityMatrix = urd::Graph<urd::data<Vertex>, urd::monotone, urd::partitioned, urd::undirected, urd::constant_adjacency>
 
    The compatible pairs as they are found: an urd graph over the sizes of the parts, to which edges are added.
 

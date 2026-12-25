@@ -23,9 +23,9 @@ namespace
 
 using vefr::python::Vertex;
 /// A graph that grows and shrinks; edges numbered as added, in-edges kept.
-using Graph = urd::Store<urd::graph<Vertex>, urd::positional, urd::bidirectional>;
+using Graph = urd::Graph<Vertex, urd::positional, urd::bidirectional>;
 /// A graph built once; edges keep their numbers, in-edges kept.
-using StaticGraph = urd::Store<urd::graph<Vertex>, urd::frozen, urd::positional, urd::bidirectional>;
+using StaticGraph = urd::Graph<Vertex, urd::frozen, urd::positional, urd::bidirectional>;
 using Pairs = std::vector<std::pair<Vertex, Vertex>>;
 // What each binds by its concepts (urd::python::bind_graph): a renamed member is a compile error, not a lost method.
 static_assert(urd::bidirectional_graph<Graph> && urd::edge_list_graph<Graph> && urd::mutable_graph<Graph>);

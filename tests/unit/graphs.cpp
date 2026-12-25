@@ -26,8 +26,8 @@ namespace
 {
 
 using V = std::uint32_t;
-using Dynamic = urd::Store<urd::graph<V>, urd::positional>;
-using Static = urd::Store<urd::graph<V>, urd::frozen, urd::positional>;
+using Dynamic = urd::Graph<V, urd::positional>;
+using Static = urd::Graph<V, urd::frozen, urd::positional>;
 using Pairs = std::vector<std::pair<V, V>>;
 
 template<typename G = Static>
@@ -176,7 +176,7 @@ TEST(Algorithms, DijkstraStopsAtItsTargets)
 
     const auto paths = vefr::dijkstra_shortest_paths(g, std::vector<V> { 0 }, unit, vefr::visitors(record, vefr::stop_at(std::vector<V> { 2 })));
     EXPECT_EQ(paths.distances[2], 2.0);
-    EXPECT_EQ(vefr::path_to(paths, V { 2 }), (urd::Store<urd::sequence<V>> { 0, 1, 2 }));
+    EXPECT_EQ(vefr::path_to(paths, V { 2 }), (urd::Sequence<V> { 0, 1, 2 }));
     EXPECT_EQ(record.settled, (std::vector<V> { 0, 1, 2 }));  // 3 was never settled
     EXPECT_EQ(paths.distances[3], detour);                    // only a bound
 }
@@ -255,7 +255,7 @@ TEST(Algorithms, StrongComponentsAgreeWithReachability)
 
 TEST(Algorithms, GraphsWithoutEdgeNumbers)
 {
-    using Dense = urd::Store<urd::graph<V>, urd::frozen, urd::constant_adjacency>;
+    using Dense = urd::Graph<V, urd::frozen, urd::constant_adjacency>;
     const auto edges = Pairs { { 0, 1 }, { 1, 2 }, { 2, 0 } };
     const auto g = urd::freeze<Dense>(make<Dynamic>(edges));
     EXPECT_EQ(vefr::find_cycle(g).size(), 3U);
@@ -283,7 +283,7 @@ TEST(Algorithms, CyclesAndRemovedVertices)
 
 TEST(Reversed, SearchesAgainstTheEdges)
 {
-    using Both = urd::Store<urd::graph<V>, urd::frozen, urd::positional, urd::bidirectional>;
+    using Both = urd::Graph<V, urd::frozen, urd::positional, urd::bidirectional>;
     const auto edges = Pairs { { 0, 1 }, { 1, 2 }, { 3, 2 } };
     const auto g = Both(edges.begin(), edges.end());
     const auto back = vefr::reversed(g);

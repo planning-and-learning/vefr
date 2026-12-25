@@ -23,19 +23,19 @@ CanonicalForm detail::canonical_form(bool digraph, const Numbers& offsets, const
         return result;
 
     // The cells: vertices by color, a cell ending where ptn is 0.
-    auto lab = urd::Store<urd::sequence<int>>(n);
-    auto ptn = urd::Store<urd::sequence<int>>(n);
-    auto orbits = urd::Store<urd::sequence<int>>(n);
+    auto lab = urd::Sequence<int>(n);
+    auto ptn = urd::Sequence<int>(n);
+    auto orbits = urd::Sequence<int>(n);
     std::iota(lab.begin(), lab.end(), 0);
     std::ranges::stable_sort(lab, {}, [&](int v) { return colors[static_cast<std::size_t>(v)]; });
     for (std::size_t i = 0; i < n; ++i)
         ptn[i] = (i + 1 < n && colors[static_cast<std::size_t>(lab[i])] == colors[static_cast<std::size_t>(lab[i + 1])]) ? 1 : 0;
 
-    auto v = urd::Store<urd::sequence<std::size_t>>(offsets.begin(), offsets.end() - 1);
-    auto d = urd::Store<urd::sequence<int>>(n);
+    auto v = urd::Sequence<std::size_t>(offsets.begin(), offsets.end() - 1);
+    auto d = urd::Sequence<int>(n);
     for (std::size_t u = 0; u < n; ++u)
         d[u] = static_cast<int>(offsets[u + 1] - offsets[u]);
-    auto e = urd::Store<urd::sequence<int>>(targets.begin(), targets.end());
+    auto e = urd::Sequence<int>(targets.begin(), targets.end());
 
     auto graph = sparsegraph {};
     SG_INIT(graph);

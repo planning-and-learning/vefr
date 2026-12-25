@@ -27,7 +27,7 @@ template<urd::graph_like G>
 template<urd::graph_like G>
 [[nodiscard]] bool is_multigraph(const G& g)
 {
-    auto targets = urd::Store<urd::sequence<std::size_t>>();
+    auto targets = urd::Sequence<std::size_t>();
     for (auto u : g.vertices())
     {
         targets.clear();

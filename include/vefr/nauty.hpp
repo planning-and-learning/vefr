@@ -18,7 +18,7 @@
 namespace vefr
 {
 
-using Numbers = urd::Store<urd::sequence<std::uint32_t>>;
+using Numbers = urd::Sequence<std::uint32_t>;
 
 /// A graph relabelled canonically: its edges as rows of sorted targets by canonical position, and the color at each.
 /// `labeling` maps a vertex's position (vefr::Positions) to its canonical position; it is not part of the form.

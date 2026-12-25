@@ -91,9 +91,9 @@ public:
 
 private:
     size_t m_num_partitions { 0 };
-    urd::Store<urd::sequence<AdjacencyKind>> m_kinds;
-    urd::Store<urd::sequence<size_t>> m_pair_rows;   ///< per pair, the position of its row among the source vertex's rows
-    urd::Store<urd::sequence<size_t>> m_first_rows;  ///< per vertex, the number of its first row
+    urd::Sequence<AdjacencyKind> m_kinds;
+    urd::Sequence<size_t> m_pair_rows;   ///< per pair, the position of its row among the source vertex's rows
+    urd::Sequence<size_t> m_first_rows;  ///< per vertex, the number of its first row
 };
 
 /// The adjacency of a graph that changes from state to state, on the vertices `affected` holds: per pair of parts,
@@ -192,8 +192,8 @@ private:
     const PartitionedAdjacencyLayout* m_adjacency_layout;
     const VertexSets* m_affected;
     const VertexSets* m_delta;
-    VertexSets m_rows;                                   ///< the runtime rows, numbered by the layout
-    urd::Store<urd::set<size_t>, urd::dense> m_touched;  ///< the rows added to since the last reset
+    VertexSets m_rows;                       ///< the runtime rows, numbered by the layout
+    urd::Set<size_t, urd::dense> m_touched;  ///< the rows added to since the last reset
 };
 
 struct FullGraph
@@ -390,7 +390,7 @@ public:
             complete_from_seed<Full>(std::move(callback), 0, workspace);
     }
 
-    const urd::Store<urd::sequence<Edge>>& materialize_delta_edges();
+    const urd::Sequence<Edge>& materialize_delta_edges();
     void seed_without_anchor(Workspace& workspace) const;
     bool seed_from_anchor(const Edge& edge, Workspace& workspace) const;
     /// Computes the rows of the anchor source shared by its edges into the target partition: in every other partition, the
@@ -464,7 +464,7 @@ private:
     size_t m_iteration { 0 };
     DeltaGraph m_delta_graph;
     FullGraph m_full_graph;
-    urd::Store<urd::sequence<Edge>> m_delta_edges;
+    urd::Sequence<Edge> m_delta_edges;
 };
 
 }

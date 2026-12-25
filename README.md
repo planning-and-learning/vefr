@@ -2,7 +2,7 @@
 
 Graph algorithms over [urd](https://github.com/planning-and-learning/urd)'s graphs: color refinement, the k-dimensional
 Weisfeiler-Leman algorithm, canonical forms by nauty, and searches, components and shortest paths. vefr has no graph type of its own:
-its algorithms take any urd graph (`urd::Store<urd::graph<V>, ...>`), or a graph of one's own with the same primitives
+its algorithms take any urd graph (`urd::Graph<V, ...>`), or a graph of one's own with the same primitives
 (`urd::graph_like`), and a coloring of its vertices that lives outside the graph, as urd keeps vertex data.
 
 ```cpp
@@ -10,7 +10,7 @@ its algorithms take any urd graph (`urd::Store<urd::graph<V>, ...>`), or a graph
 #include <vefr/nauty.hpp>
 #include <vefr/refinement.hpp>
 
-using Graph = urd::Store<urd::graph<std::uint32_t>, urd::frozen>;
+using Graph = urd::Graph<std::uint32_t, urd::frozen>;
 
 const auto g = Graph(edges.begin(), edges.end());
 const auto colors = [&](std::uint32_t v) { return labels[v]; };

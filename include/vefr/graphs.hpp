@@ -51,7 +51,7 @@ template<urd::vertex_list_graph G>
 
 /// A color: an integer, an enum or an urd index, read as its index.
 using Color = std::uint32_t;
-using Colors = urd::Store<urd::sequence<Color>>;
+using Colors = urd::Sequence<Color>;
 
 /// What colors a vertex: a function of a vertex to a color.
 template<typename F, typename V>
@@ -87,8 +87,8 @@ public:
     [[nodiscard]] vertex_t<G> at(std::size_t position) const { return m_vertices[position]; }
 
 private:
-    urd::Store<urd::sequence<std::size_t>> m_position;
-    urd::Store<urd::sequence<vertex_t<G>>> m_vertices;
+    urd::Sequence<std::size_t> m_position;
+    urd::Sequence<vertex_t<G>> m_vertices;
 };
 
 }  // namespace vefr

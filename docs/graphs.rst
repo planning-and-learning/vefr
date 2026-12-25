@@ -35,7 +35,7 @@ Colorings
 A coloring is a function of a vertex; the graph does not hold it.
 
 .. cpp:type:: Color = std::uint32_t
-.. cpp:type:: Colors = urd::Store<urd::sequence<Color>>
+.. cpp:type:: Colors = urd::Sequence<Color>
 
 .. cpp:concept:: template<typename F, typename V> coloring
 

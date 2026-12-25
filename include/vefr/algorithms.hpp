@@ -172,7 +172,7 @@ public:
     }
 
 private:
-    urd::Store<urd::set<V>> m_remaining;
+    urd::Set<V> m_remaining;
 };
 
 template<std::ranges::input_range R>
@@ -204,7 +204,7 @@ void breadth_first_visit(const G& g, R&& sources, Visitor&& visitor)  // NOLINT(
 {
     using V = vertex_t<G>;
     auto marks = vertex_map(g, detail::Mark::white);
-    auto queue = urd::Store<urd::queue<V>, urd::fifo>();
+    auto queue = urd::Queue<V, urd::fifo>();
     for (V s : std::forward<R>(sources))
     {
         if (detail::start_vertex(visitor, s))
@@ -267,8 +267,8 @@ void depth_first_visit(const G& g, R&& sources, Visitor&& visitor)  // NOLINT(cp
     };
 
     auto marks = vertex_map(g, detail::Mark::white);
-    auto edges = urd::Store<urd::sequence<Edge<V>>>();  // the out-edges of the vertices on the path, frame after frame
-    auto path = urd::Store<urd::sequence<Frame>>();
+    auto edges = urd::Sequence<Edge<V>>();  // the out-edges of the vertices on the path, frame after frame
+    auto path = urd::Sequence<Frame>();
     const auto enter = [&](V u, std::optional<Edge<V>> by)
     {
         marks[u] = detail::Mark::gray;
@@ -379,7 +379,7 @@ auto depth_first_search(const G& g, R&& sources, Visitor&& visitor = {})
 template<typename V, typename D>
 auto path_to(const Paths<V, D>& paths, V target)
 {
-    auto result = urd::Store<urd::sequence<V>>();
+    auto result = urd::Sequence<V>();
     const auto& distance = paths.distances[target];
     if constexpr (requires { distance.has_value(); })
     {
@@ -410,7 +410,7 @@ auto topological_sort(const G& g)
 
     struct Record
     {
-        urd::Store<urd::sequence<V>> finished;
+        urd::Sequence<V> finished;
 
         void finish_vertex(V v) { finished.push_back(v); }
 
@@ -431,7 +431,7 @@ auto find_cycle(const G& g)
     struct Record
     {
         VertexMap<Edge<V>, V> entered_by;
-        urd::Store<urd::sequence<Edge<V>>> cycle;
+        urd::Sequence<Edge<V>> cycle;
 
         void tree_edge(const Edge<V>& e) { entered_by[e.target] = e; }
 
@@ -453,7 +453,7 @@ auto find_cycle(const G& g)
 template<urd::adjacency_graph G>
 auto find_vertex_cycle(const G& g)
 {
-    auto result = urd::Store<urd::sequence<vertex_t<G>>>();
+    auto result = urd::Sequence<vertex_t<G>>();
     const auto cycle = find_cycle(g);
     for (const auto& edge : cycle)
         result.push_back(edge.source);
@@ -483,7 +483,7 @@ auto strong_components(const G& g)
         VertexMap<std::size_t, V> order;  ///< when each vertex was discovered
         VertexMap<std::size_t, V> low;    ///< the earliest vertex on the stack it reaches
         VertexMap<std::optional<V>, V> parent;
-        urd::Store<urd::sequence<V>> stack;
+        urd::Sequence<V> stack;
         VertexMap<bool, V> on_stack;
         Components<V> result;
         std::size_t time = 0;
@@ -546,7 +546,7 @@ void dijkstra_visit(const G& g,
     std::ranges::fill(paths.predecessors, std::nullopt);
     std::ranges::fill(paths.distances, detail::unreached<D>);
     auto settled = vertex_map(g, false);
-    auto queue = urd::Store<urd::queue<std::pair<D, V>>, urd::by_priority>();  // the least distance first
+    auto queue = urd::Queue<std::pair<D, V>, urd::by_priority>();  // the least distance first
     for (V s : std::forward<R>(sources))
     {
         paths.distances[s] = D {};

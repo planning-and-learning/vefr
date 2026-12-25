@@ -17,13 +17,13 @@ how the vertices are numbered.
 .. cpp:struct:: template<typename T> Signature
 
    .. cpp:member:: Color color
-   .. cpp:member:: urd::Store<urd::sequence<T>> neighbours
+   .. cpp:member:: urd::Sequence<T> neighbours
 
       Sorted: a color per neighbour (color refinement) or a tuple of colors per vertex (Weisfeiler-Leman).
 
 .. cpp:struct:: template<typename T> Certificate
 
-   .. cpp:member:: urd::Store<urd::sequence<Round>> rounds
+   .. cpp:member:: urd::Sequence<Round> rounds
 
       Per round, each signature seen and how many items had it, in sorted order.
 

@@ -53,15 +53,15 @@ namespace vefr::kckp
 {
 
 /// A set of vertices: over the window of one part (Graph::empty_parts), or over all vertices.
-using VertexSet = urd::Store<urd::set<urd::data<Vertex>>, urd::dense>;
+using VertexSet = urd::Set<urd::data<Vertex>, urd::dense>;
 /// A vertex set per part, say, each kept whole.
-using VertexSets = urd::Store<urd::sequence<VertexSet>, urd::retains>;
+using VertexSets = urd::Sequence<VertexSet, urd::retains>;
 /// The pairs of parts whose vertices are all adjacent: first * num_parts + second, both ways.
-using PartPairs = urd::Store<urd::set<size_t>, urd::dense>;
+using PartPairs = urd::Set<size_t, urd::dense>;
 /// The compatible pairs of a k-partite graph as they are found: rows of bits that grow.
-using CompatibilityMatrix = urd::Store<urd::graph<urd::data<Vertex>>, urd::monotone, urd::partitioned, urd::undirected, urd::constant_adjacency>;
+using CompatibilityMatrix = urd::Graph<urd::data<Vertex>, urd::monotone, urd::partitioned, urd::undirected, urd::constant_adjacency>;
 /// The compatible pairs once pruned: equal rows stored once.
-using StaticRows = urd::Store<urd::graph<urd::data<Vertex>>, urd::frozen, urd::partitioned, urd::undirected, urd::constant_adjacency>;
+using StaticRows = urd::Graph<urd::data<Vertex>, urd::frozen, urd::partitioned, urd::undirected, urd::constant_adjacency>;
 
 /// A k-partite graph of compatible pairs, pruned to arc consistency, whose vertices carry labels (objects): a part's
 /// vertices are numbered in the order of their labels.
@@ -105,8 +105,8 @@ public:
 private:
     bool m_satisfiable { true };
     StaticRows m_rows;
-    urd::Store<urd::sequence<std::uint32_t>> m_labels;
-    urd::Store<urd::sequence<size_t>> m_bounds;
+    urd::Sequence<std::uint32_t> m_labels;
+    urd::Sequence<size_t> m_bounds;
     VertexSets m_all;
 };
 
@@ -115,12 +115,12 @@ struct Workspace
     VertexSets candidates;     ///< the candidates at each depth in each part: depth * num_parts + part
     VertexSets anchor_source;  ///< per part, the rows of the prepared anchor source, see DeltaKCKP::prepare_anchor_source
     VertexSets scratch;        ///< per part
-    urd::Store<urd::set<std::uint32_t>, urd::dense> partition_bits;
-    urd::Store<urd::sequence<urd::data<Vertex>>> partial_solution;
+    urd::Set<std::uint32_t, urd::dense> partition_bits;
+    urd::Sequence<urd::data<Vertex>> partial_solution;
     std::uint32_t partial_solution_size { 0 };
     std::uint32_t anchor_pi { std::numeric_limits<std::uint32_t>::max() };
     std::uint32_t anchor_pj { std::numeric_limits<std::uint32_t>::max() };
-    urd::Store<urd::sequence<size_t>> bounds;  ///< the part bounds of the graph the sets are shaped for (Graph::bounds)
+    urd::Sequence<size_t> bounds;  ///< the part bounds of the graph the sets are shaped for (Graph::bounds)
 
     Workspace() = default;
 
@@ -204,8 +204,7 @@ public:
         }
 
         const auto first_partition = static_cast<std::uint32_t>(prefix.size());
-        auto emit = [&](const urd::Store<urd::sequence<urd::data<Vertex>>>& clique)
-        { callback(std::span<const urd::data<Vertex>>(clique).subspan(first_partition)); };
+        auto emit = [&](const urd::Sequence<urd::data<Vertex>>& clique) { callback(std::span<const urd::data<Vertex>>(clique).subspan(first_partition)); };
         complete_from_prefix(first_partition, workspace, emit);
     }
 

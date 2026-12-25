@@ -45,7 +45,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
     const auto constrained = [&](size_t first, size_t second) { return first != second && !universal.contains(first * num_parts + second); };
 
     auto live = VertexSet(urd::key_range<urd::data<Vertex>> { urd::data<Vertex>(0), urd::data<Vertex>(static_cast<std::uint32_t>(num_vertices)) });
-    auto live_in_part = urd::Store<urd::sequence<size_t>>(num_parts, 0);
+    auto live_in_part = urd::Sequence<size_t>(num_parts, 0);
     for (size_t p = 0; p < num_parts; ++p)
         for (const auto v : matrix.part(p))
         {
@@ -58,7 +58,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
         live.clear();
 
     // Arc consistency: a vertex without a neighbour in some constrained part goes, and with it its support of others.
-    auto removed = urd::Store<urd::queue<urd::data<Vertex>>, urd::fifo> {};
+    auto removed = urd::Queue<urd::data<Vertex>, urd::fifo> {};
     auto wiped_out = !satisfiable && num_parts != 0;
     const auto remove_vertex = [&](urd::data<Vertex> v)
     {
@@ -74,7 +74,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
         }
     };
 
-    auto support_counts = urd::Store<urd::sequence<size_t>>(num_vertices * num_parts);
+    auto support_counts = urd::Sequence<size_t>(num_vertices * num_parts);
     for (const auto source : matrix.vertices())
     {
         if (wiped_out)
@@ -93,7 +93,7 @@ Graph Graph::create(bool satisfiable, const CompatibilityMatrix& matrix, std::sp
         }
     }
 
-    auto supported = urd::Store<urd::sequence<urd::data<Vertex>>> {};
+    auto supported = urd::Sequence<urd::data<Vertex>> {};
     while (!removed.empty() && !wiped_out)
     {
         const auto target = removed.front();

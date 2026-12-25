@@ -9,7 +9,7 @@ A canonical form is a graph relabelled by `nauty <https://pallini.di.uniroma1.it
 isomorphic exactly when their canonical forms are equal. Equal colors are what an isomorphism must keep: nauty's cells
 are the vertices of each color, in increasing order of color.
 
-.. cpp:type:: Numbers = urd::Store<urd::sequence<std::uint32_t>>
+.. cpp:type:: Numbers = urd::Sequence<std::uint32_t>
 
 .. cpp:struct:: CanonicalForm
 

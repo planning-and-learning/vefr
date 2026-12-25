@@ -17,8 +17,8 @@
 
 TEST(KCKPPartitionedAdjacency, ClassifiesPartitionPairsAndRejectsInvalidTableSizes)
 {
-    const auto parts = urd::Store<urd::sequence<size_t>> { 2, 1 };
-    const auto labels = urd::Store<urd::sequence<std::uint32_t>> { 0, 1, 2 };
+    const auto parts = urd::Sequence<size_t> { 2, 1 };
+    const auto labels = urd::Sequence<std::uint32_t> { 0, 1, 2 };
     const auto matrix =
         vefr::kckp::CompatibilityMatrix(urd::graph_data<std::pair<urd::data<vefr::kckp::Vertex>, urd::data<vefr::kckp::Vertex>>> { 3, {}, parts });
     const auto layout = vefr::kckp::Graph::create(true, matrix, labels, vefr::kckp::PartPairs { 1, 2 });
