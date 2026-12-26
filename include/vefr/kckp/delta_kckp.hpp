@@ -288,27 +288,8 @@ public:
             workspace.partial_solution_size = 0;
             callback(workspace.partial_solution);
         }
-        else if (num_partitions == 1)
-        {
-            m_full_graph.matrix.for_each_vertex(
-                [&](urd::data<Vertex> vertex)
-                {
-                    workspace.partial_solution[0] = vertex;
-                    workspace.partial_solution_size = 1;
-                    callback(workspace.partial_solution);
-                });
-        }
-        else if (num_partitions == 2)
-        {
-            m_full_graph.matrix.for_each_edge(
-                [&](Edge edge)
-                {
-                    workspace.partial_solution[0] = edge.src;
-                    workspace.partial_solution[1] = edge.dst;
-                    workspace.partial_solution_size = 2;
-                    callback(workspace.partial_solution);
-                });
-        }
+        else if (num_partitions <= 2)
+            for_each_vertex_or_edge(m_full_graph.matrix, callback, workspace);
         else
         {
             seed_without_anchor(workspace);
@@ -329,27 +310,9 @@ public:
         const auto num_partitions = m_graph->num_parts();
         if (num_partitions == 0)
             return;
-        if (num_partitions == 1)
+        if (num_partitions <= 2)
         {
-            m_delta_graph.matrix.for_each_vertex(
-                [&](urd::data<Vertex> vertex)
-                {
-                    workspace.partial_solution[0] = vertex;
-                    workspace.partial_solution_size = 1;
-                    callback(workspace.partial_solution);
-                });
-            return;
-        }
-        if (num_partitions == 2)
-        {
-            m_delta_graph.matrix.for_each_edge(
-                [&](Edge edge)
-                {
-                    workspace.partial_solution[0] = edge.src;
-                    workspace.partial_solution[1] = edge.dst;
-                    workspace.partial_solution_size = 2;
-                    callback(workspace.partial_solution);
-                });
+            for_each_vertex_or_edge(m_delta_graph.matrix, callback, workspace);
             return;
         }
 
@@ -424,6 +387,29 @@ public:
     [[nodiscard]] size_t iteration() const noexcept { return m_iteration; }
 
 private:
+    /// The cliques of a graph of one or two parts: its vertices or its edges.
+    template<typename Callback>
+    void for_each_vertex_or_edge(const PartitionedAdjacencyMatrix& matrix, Callback& callback, Workspace& workspace) const
+    {
+        assert(m_graph->num_parts() == 1 || m_graph->num_parts() == 2);
+        workspace.partial_solution_size = static_cast<std::uint32_t>(m_graph->num_parts());
+        if (m_graph->num_parts() == 1)
+            matrix.for_each_vertex(
+                [&](urd::data<Vertex> vertex)
+                {
+                    workspace.partial_solution[0] = vertex;
+                    callback(workspace.partial_solution);
+                });
+        else
+            matrix.for_each_edge(
+                [&](Edge edge)
+                {
+                    workspace.partial_solution[0] = edge.src;
+                    workspace.partial_solution[1] = edge.dst;
+                    callback(workspace.partial_solution);
+                });
+    }
+
     [[nodiscard]] std::uint32_t choose_best_partition(size_t depth, const Workspace& workspace) const;
 
     template<typename Anchor>

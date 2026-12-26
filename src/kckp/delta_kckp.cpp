@@ -191,10 +191,7 @@ const urd::Sequence<Edge>& DeltaKCKP::materialize_delta_edges()
 void DeltaKCKP::seed_without_anchor(Workspace& workspace) const
 {
     workspace.prepare(*m_graph);
-    workspace.partial_solution_size = 0;
-    workspace.partition_bits.clear();
-    workspace.anchor_pi = std::numeric_limits<std::uint32_t>::max();
-    workspace.anchor_pj = std::numeric_limits<std::uint32_t>::max();
+    workspace.clear_solution();
 
     for (size_t partition = 0; partition < m_graph->num_parts(); ++partition)
         workspace.candidates_at(0, partition) = m_full_graph.affected_partitions[partition];
@@ -257,10 +254,7 @@ bool DeltaKCKP::seed_from_vertices(std::span<const urd::data<Vertex>> vertices, 
 {
     assert(!vertices.empty());
     workspace.prepare(*m_graph);
-    workspace.partial_solution_size = 0;
-    workspace.partition_bits.clear();
-    workspace.anchor_pi = std::numeric_limits<std::uint32_t>::max();
-    workspace.anchor_pj = std::numeric_limits<std::uint32_t>::max();
+    workspace.clear_solution();
 
     for (size_t i = 0; i < vertices.size(); ++i)
     {

@@ -129,6 +129,15 @@ struct Workspace
     /// Shapes the sets after the parts of `graph`, unless they already are.
     void prepare(const Graph& graph);
 
+    /// Empties the partial solution, without an anchor.
+    void clear_solution() noexcept
+    {
+        partial_solution_size = 0;
+        partition_bits.clear();
+        anchor_pi = std::numeric_limits<std::uint32_t>::max();
+        anchor_pj = std::numeric_limits<std::uint32_t>::max();
+    }
+
     [[nodiscard]] VertexSet& candidates_at(size_t depth, size_t part) noexcept { return candidates[depth * partial_solution.size() + part]; }
 
     [[nodiscard]] const VertexSet& candidates_at(size_t depth, size_t part) const noexcept { return candidates[depth * partial_solution.size() + part]; }
